@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAHMA | Global Market</title><meta name="description" content="Phones, TVs, solar, cookers, blenders and electronics. Order on WhatsApp."><link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.json"></head><body>
+<!doctype html><html lang="en"><head><link rel="manifest" href="manifest.json"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAHMA | Global Market</title><meta name="description" content="Phones, TVs, solar, cookers, blenders and electronics. Order on WhatsApp."><link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.json"></head><body>
 <div class="topbar">🚚 Delivery available • 📲 WhatsApp: <a href="https://wa.me/250724875721">0724 875 721</a></div>
 <header><a class="brand" href="#"><img class="brand-logo" src="bahma-logo.png" alt="BAHMA"><span><b>BAHMA</b><small></small></span></a><nav><a href="#products">Products</a><a href="#how">How to order</a><a href="#delivery">Delivery</a></nav><button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button></header>
 <section class="hero"><div><span class="badge">BAHMA GLOBAL MARKET</span><h1>Grobal Market<br><em>Simple shopping.</em></h1><p>Shop phones, TVs, hair clippers, emergency solar, electric cookers, blenders and other electronics.</p><a class="primary" href="#products">Shop products</a> <a class="secondary" href="https://wa.me/250724875721">Chat on WhatsApp</a><div class="trust">✓ WhatsApp ordering &nbsp; ✓ Manual MoMo &nbsp; ✓ Delivery available</div></div></section>
@@ -12,4 +12,11 @@
 <footer><b>BAHMA</b><span>Phones • TVs • Solar • Cookers • Blenders • Electronics</span><a href="https://wa.me/250724875721">0724 875 721</a></footer>
 <div id="cartModal" class="modal" hidden><div class="box"><button class="close" onclick="closeCart()">×</button><span class="eyebrow">YOUR ORDER</span><h2>Shopping cart</h2><div id="items"></div><div class="total">Total <b id="total">0 RWF</b></div><button class="primary full" onclick="checkout()">Continue to checkout</button></div></div>
 <div id="checkoutModal" class="modal" hidden><div class="box"><button class="close" onclick="closeCheckout()">×</button><span class="eyebrow">CHECKOUT</span><h2>Delivery details</h2><form id="form"><input id="name" required placeholder="Full name"><input id="phone" required placeholder="Phone number"><input id="address" required placeholder="Delivery address"><select id="payment"><option>MTN MoMo - Manual Payment</option><option>Cash on Delivery</option></select><textarea id="note" placeholder="Order note (optional)"></textarea><button class="primary full">Send order on WhatsApp</button></form><p class="notice">We confirm product availability, delivery fee and payment details after receiving your order.</p></div></div>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
+</body></html>
